@@ -219,7 +219,7 @@ async function loadSinglePoem() {
     }
 
     // 5. Меняем заголовок вкладки браузера на название стиха
-    document.title = `${poem.title} — Мои стихи`;
+    document.title = `${poem.title} — Денис Копылов`;
 
     // 6. Форматируем дату и выводим всё на экран
     const dateFormatted = formatDate(poem.date);

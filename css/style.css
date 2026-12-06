@@ -145,6 +145,14 @@ body {
   padding: 40px;
 }
 
+/* Стили для подзаголовка с именем автора */
+.hero__subtitle {
+  font-size: 1.1rem;
+  color: var(--color-muted); /* Мягкий серый цвет */
+  margin-bottom: 24px; /* Отступ перед основным текстом */
+  font-style: italic; /* Курсив добавит элегантности */
+}
+
 /* Контейнер, который ставит фото и текст в ряд */
 .hero__content {
   display: flex;
