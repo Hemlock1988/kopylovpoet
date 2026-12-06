@@ -337,6 +337,38 @@ async function loadSinglePoem() {
         }
       });
     }
+
+    // --- КНОПКИ СОЦСЕТЕЙ (ВК и MAX) ---
+    const socialLinks = document.getElementById("socialLinks");
+    const linkVkBtn = document.getElementById("linkVkBtn");
+    const linkMaxBtn = document.getElementById("linkMaxBtn");
+
+    if (socialLinks && linkVkBtn && linkMaxBtn) {
+      let hasLinks = false; // Флаг: есть ли хоть одна ссылка
+
+      // Проверяем ссылку на ВК
+      if (poem.linkVk) {
+        linkVkBtn.href = poem.linkVk;
+        linkVkBtn.style.display = "inline-block";
+        hasLinks = true;
+      } else {
+        linkVkBtn.style.display = "none"; // Прячем, если ссылки нет
+      }
+
+      // Проверяем ссылку на MAX
+      if (poem.linkMax) {
+        linkMaxBtn.href = poem.linkMax;
+        linkMaxBtn.style.display = "inline-block";
+        hasLinks = true;
+      } else {
+        linkMaxBtn.style.display = "none"; // Прячем, если ссылки нет
+      }
+
+      // Если есть хоть одна ссылка — показываем весь блок
+      if (hasLinks) {
+        socialLinks.hidden = false;
+      }
+    }
   } catch (error) {
     console.error(error);
     poemContainer.innerHTML =

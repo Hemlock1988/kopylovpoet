@@ -473,3 +473,37 @@ body {
   color: var(--color-accent);
   border-color: var(--color-accent);
 }
+
+/* ============================================================
+   КНОПКИ ПЕРЕХОДА В СОЦСЕТИ
+   ============================================================ */
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  max-width: 800px;
+  margin: 32px auto 0;
+}
+
+.social-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: opacity 0.2s ease;
+}
+
+.social-btn:hover {
+  opacity: 0.85;
+}
+
+.social-btn--vk {
+  background-color: #0077ff; /* Фирменный синий ВК */
+}
+
+.social-btn--max {
+  background-color: #6a0dad; /* Фиолетовый для MAX (примерный) */
+}
