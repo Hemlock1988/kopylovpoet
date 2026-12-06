@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Заголовок вкладки браузера. Пока общий, потом можно поменять -->
+    <title>Мои стихи — каталог</title>
+
+    <!-- Подключаем стили. Файл style.css лежит в папке css -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== ШАПКА САЙТА ===== -->
+    <!-- Здесь будет название сайта и, возможно, навигация -->
+    <header class="header">
+      <div class="header__inner">
+        <!-- Логотип/название. Ссылка ведёт на главную (саму себя) -->
+        <a href="index.html" class="header__logo">Строки на каждый день</a>
+
+        <!-- Навигация: пока только две ссылки -->
+        <nav class="header__nav">
+          <a href="index.html" class="header__link">Главная</a>
+          <a href="poems.html" class="header__link">Все стихи</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="main">
+      <!-- Блок приветствия. Назовем его "hero" -->
+      <section class="hero">
+        <h1 class="hero__title">«Строки на каждый день»</h1>
+
+        <!-- Абзацы описания. Разделяем их тегами <br> для переноса строк -->
+        <p class="hero__text">
+          ✦ Это — пристанище для душ, жаждущих прекрасного.<br />
+          Место, где слова сплетаются в узоры стихов, рассказы дарят целые
+          жизни, а сказки уносят в миры, полные чудес.
+        </p>
+
+        <p class="hero__text">
+          📖 Здесь мы пишем. Читаем. Вдохновляем и вдохновляемся.<br />
+          ✨ Здесь ценят каждую строчку, рождённую в порыве чувств, и каждую
+          мысль, выстраданную умом.
+        </p>
+
+        <p class="hero__text">
+          Присоединяйтесь к нашему творческому братству. 🕊️<br />
+          Давайте вместе творить магию.
+        </p>
+
+        <!-- Кнопка перехода в каталог -->
+        <a href="poems.html" class="button">Смотреть все стихи</a>
+      </section>
+    </main>
+
+    <!-- ===== ПОДВАЛ САЙТА ===== -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__text">
+          © 2026 «Строки на каждый день». Все права защищены.
+        </p>
+
+        <!-- Ссылки на соцсети -->
+        <nav class="footer__nav">
+          <a
+            href="https://vk.ru/kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ВКонтакте</a
+          >
+          <a
+            href="https://max.ru/channel_kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MAX</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Подключаем скрипт. Пока он не нужен на главной, но пусть будет -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,475 @@
+/* ============================================================
+   СТИЛИ САЙТА «МОИ СТИХИ»
+   Стиль: тёплый бумажный фон, серифные заголовки.
+   ============================================================ */
+
+/* ===== 1. ПОДКЛЮЧЕНИЕ ШРИФТА =====
+   PT Serif — шрифт с открытой лицензией (OFL).
+   Подключаем все 4 начертания в формате .ttf из папки fonts/. */
+
+/* Обычный текст */
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/PTSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Жирный текст (заголовки) */
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/PTSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Курсив */
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/PTSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Жирный курсив */
+@font-face {
+  font-family: "PT Serif";
+  src: url("../fonts/PTSerif-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ===== 2. CSS-ПЕРЕМЕННЫЕ =====
+   Все цвета и размеры в одном месте. */
+:root {
+  /* Цвета */
+  --color-bg: #f7f3ec; /* фон страницы — тёплый бумажный */
+  --color-surface: #ffffff; /* фон карточек и блоков */
+  --color-text: #2b2b2b; /* основной текст */
+  --color-muted: #7a6f63; /* второстепенный текст */
+  --color-accent: #8b5e3c; /* акцент — коричневый */
+  --color-border: #e2d9cd; /* цвет границ */
+
+  /* Размеры */
+  --radius: 10px; /* скругление углов */
+  --gap: 24px; /* базовый отступ */
+  --max-width: 1100px; /* максимальная ширина контента */
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* мягкая тень */
+}
+
+/* ===== 3. СБРОС БАЗОВЫХ СТИЛЕЙ ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== 4. БАЗОВЫЕ СТИЛИ BODY ===== */
+body {
+  font-family: "PT Serif", Georgia, serif;
+  background-color: var(--color-bg);
+  background-image: url("../images/bg.jpg");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 5. ШАПКА САЙТА ===== */
+.header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px var(--gap);
+}
+
+.header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header__logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--color-text);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header__link {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.15s ease;
+}
+
+.header__link:hover {
+  color: var(--color-accent);
+}
+
+/* ===== 6. ОСНОВНОЙ КОНТЕНТ ===== */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--gap);
+}
+
+/* ===== 7. БЛОК ПРИВЕТСТВИЯ (HERO) ===== */
+.hero {
+  text-align: center;
+  padding: 60px 40px; /* Чуть больше отступов по бокам */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 800px; /* Ограничим ширину, чтобы текст не растягивался на весь экран */
+  margin: 0 auto; /* Центрируем блок */
+}
+
+.hero__title {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+  color: var(--color-accent); /* Сделаем заголовок коричневым (акцентным) */
+}
+
+/* Стили для абзацев с текстом */
+.hero__text {
+  font-size: 1.1rem;
+  color: var(--color-muted); /* Мягкий серый цвет для чтения */
+  line-height: 1.8; /* Увеличим межстрочный интервал для воздуха */
+  margin-bottom: 20px; /* Отступ между абзацами */
+}
+
+/* Убираем отступ у последнего абзаца перед кнопкой */
+.hero__text:last-of-type {
+  margin-bottom: 32px;
+}
+
+/* ===== 8. КНОПКА ===== */
+.button {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: var(--color-accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: opacity 0.15s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
+}
+
+/* ===== 9. ПОДВАЛ САЙТА ===== */
+.footer {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 24px var(--gap);
+  margin-top: auto;
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer__text {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__link {
+  color: var(--color-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.footer__link:hover {
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ КАТАЛОГА (poems.html)
+   ============================================================ */
+
+/* Заголовок страницы */
+.page-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 24px;
+  color: var(--color-text);
+}
+
+/* Панель поиска и фильтров */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.controls__search,
+.controls__select {
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  font-family: inherit; /* чтобы шрифт был как на сайте */
+  font-size: 1rem;
+  color: var(--color-text);
+  min-width: 220px;
+}
+
+.controls__search:focus,
+.controls__select:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* Сетка карточек */
+.grid {
+  display: grid;
+  /* Автоматически создает колонки: минимум 240px, максимум - сколько влезет */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--gap);
+}
+
+/* Сама карточка стиха */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden; /* чтобы картинка не вылезала за скругленные углы */
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none; /* убираем подчеркивание у ссылки */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Эффект при наведении на карточку */
+.card:hover {
+  transform: translateY(-4px); /* карточка приподнимается */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* тень становится глубже */
+}
+
+/* Обложка */
+.card__cover {
+  width: 100%;
+  aspect-ratio: 3 / 2; /* пропорции картинки */
+  object-fit: cover;
+  background-color: var(--color-border); /* серый фон, если картинки нет */
+}
+
+/* Текстовая часть карточки */
+.card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Название стиха в карточке */
+.card__title {
+  font-size: 1.2rem;
+  color: var(--color-text);
+  margin: 0;
+  transition: color 0.15s ease;
+}
+
+.card:hover .card__title {
+  color: var(--color-accent); /* при наведении название становится коричневым */
+}
+
+/* Жанр и дата */
+.card__meta {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* Сообщение "Ничего не найдено" */
+.empty-message {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 40px 0;
+  font-size: 1.1rem;
+}
+
+/* ============================================================
+   СТИЛИ ДЛЯ СТРАНИЦЫ ОДНОГО СТИХОТВОРЕНИЯ (poem.html)
+   ============================================================ */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+
+  /* Добавим полупрозрачную белую плашку, чтобы читалось на любом фоне */
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+  background-color: #ffffff;
+}
+
+.poem-page {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.poem-page__title {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.poem-page__meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 16px;
+}
+
+.poem-page__cycle {
+  background-color: var(--color-accent);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.poem-page__cover {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+}
+
+.poem-page__text {
+  font-size: 1.15rem;
+  line-height: 1.8; /* Увеличиваем межстрочный интервал для стихов */
+  text-align: center; /* Стихи по центру смотрятся лучше */
+}
+
+/* На экранах поменьше уменьшаем отступы */
+@media (max-width: 600px) {
+  .poem-page {
+    padding: 20px;
+  }
+  .poem-page__title {
+    font-size: 1.6rem;
+  }
+}
+
+/* ============================================================
+   НАВИГАЦИЯ ПО СТИХАМ (Предыдущий / Следующий)
+   ============================================================ */
+
+.poem-nav {
+  display: flex;
+  justify-content: space-between; /* Кнопки разъедутся по краям */
+  max-width: 800px; /* Такая же ширина, как у самой карточки стиха */
+  margin: 24px auto 0; /* Отступ сверху и центрирование */
+}
+
+.poem-nav__btn {
+  display: inline-block;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  background-color: rgba(255, 255, 255, 0.8); /* Полупрозрачная плашка */
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  transition: all 0.2s ease;
+}
+
+.poem-nav__btn:hover {
+  color: var(--color-accent);
+  background-color: #ffffff;
+}
+
+#nextPoemBtn {
+  margin-left: auto;
+}
+
+/* ============================================================
+   КНОПКА "ПОДЕЛИТЬСЯ"
+   ============================================================ */
+
+.share-container {
+  text-align: center;
+  max-width: 800px; /* Такая же ширина, как у карточки стиха */
+  margin: 24px auto 40px; /* Отступы сверху и снизу */
+}
+
+.share-btn {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: inherit; /* Чтобы шрифт был как на сайте */
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  cursor: pointer; /* Курсор в виде руки при наведении */
+  transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+  background-color: #ffffff;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}

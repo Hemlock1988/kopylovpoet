@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Заголовок будет меняться через JS в зависимости от стиха -->
+    <title>Стихотворение</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo">Строки на каждый день</a>
+        <nav class="header__nav">
+          <a href="index.html" class="header__link">Главная</a>
+          <a href="poems.html" class="header__link">Все стихи</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="main">
+      <!-- Ссылка "Назад" -->
+      <a href="poems.html" class="back-link">← Назад к каталогу</a>
+
+      <!-- Контейнер для самого стихотворения (заполняется через JS) -->
+      <article id="poemContainer" class="poem-page">
+        <p>Загрузка...</p>
+      </article>
+      <nav id="poemNavigation" class="poem-nav" hidden>
+        <a id="prevPoemBtn" href="#" class="poem-nav__btn">← Предыдущий</a>
+        <a id="nextPoemBtn" href="#" class="poem-nav__btn">Следующий →</a>
+      </nav>
+
+      <!-- "Кнопка "Поделиться" -->
+      <div class="share-container">
+        <button id="shareBtn" class="share-btn">🔗 Поделиться стихом</button>
+      </div>
+    </main>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__text">
+          © 2026 «Строки на каждый день». Все права защищены.
+        </p>
+        <nav class="footer__nav">
+          <a
+            href="https://vk.ru/kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ВКонтакте</a
+          >
+          <a
+            href="https://max.ru/channel_kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MAX</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Все стихи — каталог</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===== ШАПКА (как на главной) ===== -->
+    <header class="header">
+      <div class="header__inner">
+        <a href="index.html" class="header__logo">Строки на каждый день</a>
+        <nav class="header__nav">
+          <a href="index.html" class="header__link">Главная</a>
+          <a href="poems.html" class="header__link">Все стихи</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <main class="main">
+      <h1 class="page-title">Каталог стихотворений</h1>
+
+      <!-- Панель управления (поиск и фильтры) -->
+      <section class="controls">
+        <!-- Поиск -->
+        <input
+          type="search"
+          id="searchInput"
+          class="controls__search"
+          placeholder="Поиск по названию или тексту..."
+          aria-label="Поиск стихов"
+        />
+
+        <!-- Фильтр по жанру -->
+        <select
+          id="genreFilter"
+          class="controls__select"
+          aria-label="Фильтр по жанру"
+        >
+          <option value="">Все жанры</option>
+          <!-- Опции добавятся автоматически через JS -->
+        </select>
+
+        <!-- Сортировка -->
+        <select
+          id="sortSelect"
+          class="controls__select"
+          aria-label="Сортировка"
+        >
+          <option value="date-asc" selected>Сначала старые</option>
+          <option value="date-desc">Сначала новые</option>
+          <option value="title-asc">По алфавиту (А-Я)</option>
+          <option value="genre-asc">По жанру</option>
+        </select>
+      </section>
+
+      <!-- Здесь будут появляться карточки стихов -->
+      <div id="poemsGrid" class="grid"></div>
+
+      <!-- Сообщение, если ничего не найдено -->
+      <p id="emptyMessage" class="empty-message" hidden>
+        Ничего не найдено. Попробуйте изменить запрос.
+      </p>
+    </main>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <p class="footer__text">
+          © 2026 «Строки на каждый день». Все права защищены.
+        </p>
+        <nav class="footer__nav">
+          <a
+            href="https://vk.ru/kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ВКонтакте</a
+          >
+          <a
+            href="https://max.ru/channel_kopylovpoet"
+            class="footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >MAX</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Подключаем скрипт, который загрузит данные и отрисует карточки -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
