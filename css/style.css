@@ -135,33 +135,56 @@ body {
 
 /* ===== 7. БЛОК ПРИВЕТСТВИЯ (HERO) ===== */
 .hero {
-  text-align: center;
-  padding: 60px 40px; /* Чуть больше отступов по бокам */
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.85); /* Полупрозрачная плашка */
+  backdrop-filter: blur(4px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  max-width: 800px; /* Ограничим ширину, чтобы текст не растягивался на весь экран */
-  margin: 0 auto; /* Центрируем блок */
+  max-width: 900px; /* Сделали чуть шире, чтобы влезло фото */
+  margin: 0 auto;
+  padding: 40px;
 }
 
-.hero__title {
-  font-size: 2.2rem;
-  margin-bottom: 24px;
-  color: var(--color-accent); /* Сделаем заголовок коричневым (акцентным) */
+/* Контейнер, который ставит фото и текст в ряд */
+.hero__content {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* Расстояние между фото и текстом */
 }
 
-/* Стили для абзацев с текстом */
-.hero__text {
-  font-size: 1.1rem;
-  color: var(--color-muted); /* Мягкий серый цвет для чтения */
-  line-height: 1.8; /* Увеличим межстрочный интервал для воздуха */
-  margin-bottom: 20px; /* Отступ между абзацами */
+/* Обертка для фото */
+.hero__image-wrapper {
+  flex-shrink: 0; /* Запрещаем фото сжиматься */
+  width: 280px; /* Ширина фото */
 }
 
-/* Убираем отступ у последнего абзаца перед кнопкой */
-.hero__text:last-of-type {
-  margin-bottom: 32px;
+/* Само фото */
+.hero__image {
+  width: 100%;
+  height: auto;
+  border-radius: 50%; /* Делаем фото круглым (или можете поставить var(--radius) для квадрата со скруглениями) */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Тень для объема */
+  border: 4px solid #fff; /* Белая рамка вокруг фото */
+}
+
+/* Текстовая часть */
+.hero__text-wrapper {
+  flex: 1; /* Текст занимает всё оставшееся место */
+}
+
+/* На мобильных телефонах фото встанет над текстом */
+@media (max-width: 768px) {
+  .hero__content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero__image-wrapper {
+    width: 200px; /* Уменьшаем фото на телефоне */
+    margin-bottom: 20px;
+  }
+  .hero__title {
+    font-size: 1.8rem;
+  }
 }
 
 /* ===== 8. КНОПКА ===== */
