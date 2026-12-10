@@ -5,7 +5,7 @@
 
 /* ===== 1. ПОДКЛЮЧЕНИЕ ШРИФТА =====
    PT Serif — шрифт с открытой лицензией (OFL).
-   Подключаем все 4 начертания в формате .ttf из папки fonts/. */
+   Подключаем все начертания в формате .ttf из папки fonts/. */
 
 /* Обычный текст */
 @font-face {
@@ -140,7 +140,7 @@ body {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  max-width: 900px; /* Сделали чуть шире, чтобы влезло фото */
+  max-width: 900px;
   margin: 0 auto;
   padding: 40px;
 }
@@ -148,31 +148,38 @@ body {
 /* Стили для подзаголовка с именем автора */
 .hero__subtitle {
   font-size: 1.1rem;
-  color: var(--color-muted); /* Мягкий серый цвет */
-  margin-bottom: 24px; /* Отступ перед основным текстом */
-  font-style: italic; /* Курсив добавит элегантности */
+  color: var(--color-muted);
+  margin-bottom: 24px;
+  font-style: italic;
 }
 
 /* Контейнер, который ставит фото и текст в ряд */
 .hero__content {
   display: flex;
   align-items: center;
-  gap: 40px; /* Расстояние между фото и текстом */
+  gap: 40px;
 }
 
 /* Обертка для фото */
 .hero__image-wrapper {
-  flex-shrink: 0; /* Запрещаем фото сжиматься */
-  width: 280px; /* Ширина фото */
+  flex-shrink: 0;
+  width: 280px;
 }
 
 /* Само фото */
 .hero__image {
   width: 100%;
   height: auto;
-  border-radius: 50%; /* Делаем фото круглым (или можете поставить var(--radius) для квадрата со скруглениями) */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); /* Тень для объема */
-  border: 4px solid #fff; /* Белая рамка вокруг фото */
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border: 4px solid #fff;
+}
+
+/* Специально для вертикального фото на странице "Об авторе" */
+.hero__image--portrait {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
 }
 
 /* Текстовая часть */
